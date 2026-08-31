@@ -1,0 +1,1274 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Aljažev 18. rojstni dan 🎉</title>
+
+    <style>
+
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Playfair+Display:wght@700;800&display=swap');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Inter, Arial, sans-serif;
+            color: white;
+            background: #07070b;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* OZADJE */
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: -3;
+
+            background:
+                radial-gradient(
+                    circle at 15% 15%,
+                    rgba(255, 0, 90, 0.22),
+                    transparent 30%
+                ),
+
+                radial-gradient(
+                    circle at 85% 20%,
+                    rgba(123, 47, 247, 0.24),
+                    transparent 30%
+                ),
+
+                radial-gradient(
+                    circle at 50% 90%,
+                    rgba(0, 180, 255, 0.13),
+                    transparent 32%
+                ),
+
+                #07070b;
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+
+            opacity: 0.08;
+
+            pointer-events: none;
+
+            background-image:
+                linear-gradient(
+                    rgba(255,255,255,0.2) 1px,
+                    transparent 1px
+                ),
+
+                linear-gradient(
+                    90deg,
+                    rgba(255,255,255,0.2) 1px,
+                    transparent 1px
+                );
+
+            background-size: 45px 45px;
+        }
+
+        /* HERO */
+
+        .hero {
+            min-height: 100vh;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            text-align: center;
+
+            padding: 35px 20px;
+
+            position: relative;
+        }
+
+        .glow {
+            position: absolute;
+
+            width: 280px;
+            height: 280px;
+
+            border-radius: 50%;
+
+            filter: blur(90px);
+
+            opacity: 0.45;
+
+            animation: float 7s ease-in-out infinite;
+        }
+
+        .g1 {
+            background: #ff005c;
+            left: -100px;
+            top: 20%;
+        }
+
+        .g2 {
+            background: #7b2ff7;
+            right: -100px;
+            bottom: 15%;
+
+            animation-delay: -3s;
+        }
+
+        .content {
+            max-width: 850px;
+
+            position: relative;
+
+            z-index: 2;
+        }
+
+        /* BADGE */
+
+        .badge {
+            display: inline-block;
+
+            padding: 10px 16px;
+
+            border: 1px solid rgba(255,255,255,0.18);
+
+            border-radius: 999px;
+
+            background: rgba(255,255,255,0.07);
+
+            backdrop-filter: blur(12px);
+
+            font-size: 13px;
+
+            font-weight: 800;
+
+            letter-spacing: 2px;
+
+            text-transform: uppercase;
+
+            margin-bottom: 22px;
+        }
+
+        /* NASLOV */
+
+        h1 {
+            font-family: "Playfair Display", serif;
+
+            font-size: clamp(
+                52px,
+                11vw,
+                112px
+            );
+
+            line-height: 0.92;
+
+            margin-bottom: 22px;
+
+            text-shadow:
+                0 10px 50px rgba(255,0,92,0.2);
+        }
+
+        .gradient {
+            background:
+                linear-gradient(
+                    90deg,
+                    #ffffff,
+                    #ff4d88,
+                    #a978ff,
+                    #ffffff
+                );
+
+            background-size: 250%;
+
+            -webkit-background-clip: text;
+
+            background-clip: text;
+
+            color: transparent;
+
+            animation: shine 5s linear infinite;
+        }
+
+        .subtitle {
+            font-size: clamp(18px, 3vw, 26px);
+
+            color: #d6d6df;
+
+            margin-bottom: 32px;
+        }
+
+        /* PODATKI */
+
+        .details {
+            display: flex;
+
+            justify-content: center;
+
+            gap: 12px;
+
+            flex-wrap: wrap;
+
+            margin-bottom: 30px;
+        }
+
+        .card {
+            min-width: 155px;
+
+            padding: 18px 20px;
+
+            border-radius: 20px;
+
+            background: rgba(255,255,255,0.07);
+
+            border:
+                1px solid
+                rgba(255,255,255,0.12);
+
+            backdrop-filter: blur(15px);
+
+            box-shadow:
+                0 15px 50px rgba(0,0,0,0.2);
+        }
+
+        .card .icon {
+            font-size: 25px;
+
+            margin-bottom: 7px;
+        }
+
+        .card b {
+            display: block;
+
+            font-size: 16px;
+        }
+
+        .card span {
+            font-size: 13px;
+
+            color: #a9a9b5;
+        }
+
+        /* GUMB */
+
+        .cta {
+            display: inline-flex;
+
+            gap: 9px;
+
+            align-items: center;
+
+            text-decoration: none;
+
+            color: white;
+
+            font-weight: 800;
+
+            padding: 15px 23px;
+
+            border-radius: 15px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #ff005c,
+                    #7b2ff7
+                );
+
+            box-shadow:
+                0 12px 35px
+                rgba(255,0,92,0.25);
+
+            transition: 0.25s;
+        }
+
+        .cta:hover {
+            transform: translateY(-3px);
+
+            box-shadow:
+                0 18px 45px
+                rgba(123,47,247,0.3);
+        }
+
+        /* SEKCIJE */
+
+        section {
+            padding: 80px 20px;
+
+            max-width: 1000px;
+
+            margin: auto;
+        }
+
+        .section-title {
+            text-align: center;
+
+            font-size:
+                clamp(30px, 6vw, 48px);
+
+            margin-bottom: 12px;
+        }
+
+        .section-sub {
+            text-align: center;
+
+            color: #a9a9b5;
+
+            margin-bottom: 35px;
+        }
+
+        /* ODSTEVALNIK */
+
+        .countdown {
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 12px;
+
+            margin-top: 35px;
+        }
+
+        .time {
+            padding: 22px 10px;
+
+            text-align: center;
+
+            border-radius: 20px;
+
+            background:
+                rgba(255,255,255,0.06);
+
+            border:
+                1px solid
+                rgba(255,255,255,0.1);
+        }
+
+        .time strong {
+            font-size:
+                clamp(28px, 6vw, 48px);
+
+            display: block;
+        }
+
+        .time small {
+            color: #9f9fab;
+
+            text-transform: uppercase;
+
+            letter-spacing: 1px;
+
+            font-size: 10px;
+        }
+
+        /* RSVP */
+
+        .formbox {
+            max-width: 650px;
+
+            margin: 35px auto 0;
+
+            padding: 30px;
+
+            border-radius: 28px;
+
+            background:
+                rgba(255,255,255,0.065);
+
+            border:
+                1px solid
+                rgba(255,255,255,0.12);
+
+            backdrop-filter: blur(18px);
+
+            box-shadow:
+                0 25px 80px
+                rgba(0,0,0,0.3);
+        }
+
+        label {
+            display: block;
+
+            font-size: 13px;
+
+            font-weight: 700;
+
+            color: #c9c9d3;
+
+            margin: 0 0 8px;
+        }
+
+        input[type="text"] {
+            width: 100%;
+
+            padding: 15px 16px;
+
+            border-radius: 14px;
+
+            border:
+                1px solid
+                rgba(255,255,255,0.14);
+
+            background:
+                rgba(0,0,0,0.25);
+
+            color: white;
+
+            font-size: 16px;
+
+            outline: none;
+
+            margin-bottom: 18px;
+        }
+
+        input[type="text"]:focus {
+            border-color: #a978ff;
+
+            box-shadow:
+                0 0 0 3px
+                rgba(169,120,255,0.12);
+        }
+
+        /* IZBIRA */
+
+        .choices {
+            display: grid;
+
+            grid-template-columns:
+                1fr 1fr;
+
+            gap: 12px;
+
+            margin: 8px 0 20px;
+        }
+
+        .choice {
+            position: relative;
+        }
+
+        .choice input {
+            position: absolute;
+
+            opacity: 0;
+
+            pointer-events: none;
+        }
+
+        .choice label {
+            margin: 0;
+
+            padding: 16px;
+
+            text-align: center;
+
+            border-radius: 15px;
+
+            border:
+                1px solid
+                rgba(255,255,255,0.13);
+
+            background:
+                rgba(255,255,255,0.04);
+
+            cursor: pointer;
+
+            color: #ddd;
+
+            transition: 0.2s;
+        }
+
+        .choice input:checked + label {
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(0,200,120,0.28),
+                    rgba(0,150,255,0.15)
+                );
+
+            border-color: #42e6a4;
+
+            color: white;
+        }
+
+        .choice.no input:checked + label {
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(255,50,90,0.28),
+                    rgba(123,47,247,0.15)
+                );
+
+            border-color: #ff557b;
+        }
+
+        /* SUBMIT */
+
+        .submit {
+            width: 100%;
+
+            border: 0;
+
+            color: white;
+
+            font-weight: 900;
+
+            font-size: 16px;
+
+            padding: 16px;
+
+            border-radius: 15px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #ff005c,
+                    #7b2ff7
+                );
+
+            cursor: pointer;
+
+            transition: 0.25s;
+        }
+
+        .submit:hover {
+            transform: translateY(-2px);
+        }
+
+        .notice {
+            margin-top: 15px;
+
+            font-size: 12px;
+
+            color: #8f8f9c;
+
+            text-align: center;
+
+            line-height: 1.5;
+        }
+
+        /* USPEH */
+
+        .success {
+            display: none;
+
+            text-align: center;
+
+            padding: 25px;
+        }
+
+        .success .big {
+            font-size: 55px;
+
+            margin-bottom: 10px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            text-align: center;
+
+            color: #686874;
+
+            padding: 30px 20px 45px;
+
+            font-size: 12px;
+        }
+
+        /* KONFETI */
+
+        .confetti {
+            position: fixed;
+
+            top: -20px;
+
+            width: 7px;
+
+            height: 13px;
+
+            z-index: 10;
+
+            pointer-events: none;
+
+            animation:
+                fall linear forwards;
+        }
+
+        /* ANIMACIJE */
+
+        @keyframes fall {
+
+            to {
+                transform:
+                    translateY(110vh)
+                    rotate(720deg);
+
+                opacity: 0.2;
+            }
+        }
+
+        @keyframes shine {
+
+            to {
+                background-position:
+                    250% center;
+            }
+        }
+
+        @keyframes float {
+
+            50% {
+                transform:
+                    translateY(-35px)
+                    scale(1.08);
+            }
+        }
+
+        /* TELEFON */
+
+        @media (max-width: 600px) {
+
+            .countdown {
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+            .formbox {
+                padding: 22px;
+            }
+
+            .card {
+                min-width: 140px;
+            }
+
+            .hero {
+                min-height: 92vh;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+
+<!-- ========================================= -->
+<!-- UVOD -->
+<!-- ========================================= -->
+
+<header class="hero">
+
+    <div class="glow g1"></div>
+    <div class="glow g2"></div>
+
+    <div class="content">
+
+        <div class="badge">
+            🥂 POSEBEN VEČER • 18
+        </div>
+
+        <h1>
+            ALJAŽEV
+            <br>
+
+            <span class="gradient">
+                18. ROJSTNI DAN
+            </span>
+        </h1>
+
+        <p class="subtitle">
+            Pripravi se na večer,
+            ki ga ne bomo tako hitro pozabili. 🎉
+        </p>
+
+
+        <div class="details">
+
+
+            <div class="card">
+
+                <div class="icon">
+                    📅
+                </div>
+
+                <b>
+                    12. september 2026
+                </b>
+
+                <span>
+                    sobota
+                </span>
+
+            </div>
+
+
+            <div class="card">
+
+                <div class="icon">
+                    🕗
+                </div>
+
+                <b>
+                    20:00
+                </b>
+
+                <span>
+                    začetek zabave
+                </span>
+
+            </div>
+
+
+            <div class="card">
+
+                <div class="icon">
+                    📍
+                </div>
+
+                <b>
+                    Kocjančičeva 29
+                </b>
+
+                <span>
+                    lokacija zabave
+                </span>
+
+            </div>
+
+
+        </div>
+
+
+        <a
+            class="cta"
+            href="#potrditev"
+        >
+            Potrdi udeležbo ↓
+        </a>
+
+
+    </div>
+
+</header>
+
+
+<!-- ========================================= -->
+<!-- ODŠTEVALNIK -->
+<!-- ========================================= -->
+
+<section>
+
+    <h2 class="section-title">
+        Odštevamo do zabave
+    </h2>
+
+    <p class="section-sub">
+        12. 9. 2026 ob 20:00 🎂
+    </p>
+
+
+    <div class="countdown">
+
+
+        <div class="time">
+
+            <strong id="days">
+                --
+            </strong>
+
+            <small>
+                dni
+            </small>
+
+        </div>
+
+
+        <div class="time">
+
+            <strong id="hours">
+                --
+            </strong>
+
+            <small>
+                ur
+            </small>
+
+        </div>
+
+
+        <div class="time">
+
+            <strong id="mins">
+                --
+            </strong>
+
+            <small>
+                minut
+            </small>
+
+        </div>
+
+
+        <div class="time">
+
+            <strong id="secs">
+                --
+            </strong>
+
+            <small>
+                sekund
+            </small>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+<!-- ========================================= -->
+<!-- POTRDITEV -->
+<!-- ========================================= -->
+
+<section id="potrditev">
+
+
+    <h2 class="section-title">
+        Boš zraven? 👀
+    </h2>
+
+
+    <p class="section-sub">
+        Prosim, potrdi svojo udeležbo.
+    </p>
+
+
+    <div class="formbox">
+
+
+        <form id="rsvpForm">
+
+
+            <!-- IME -->
+
+            <label for="name">
+                Ime in priimek
+            </label>
+
+
+            <input
+                id="name"
+                name="name"
+                type="text"
+                placeholder="Npr. Janez Novak"
+                autocomplete="name"
+                required
+            >
+
+
+            <!-- PRIDE / NE PRIDE -->
+
+            <label>
+                Ali prideš?
+            </label>
+
+
+            <div class="choices">
+
+
+                <div class="choice">
+
+                    <input
+                        id="yes"
+                        name="attendance"
+                        type="radio"
+                        value="PRIDEM"
+                        required
+                    >
+
+                    <label for="yes">
+                        🟢 PRIDEM
+                    </label>
+
+                </div>
+
+
+                <div class="choice no">
+
+                    <input
+                        id="no"
+                        name="attendance"
+                        type="radio"
+                        value="NE PRIDEM"
+                    >
+
+                    <label for="no">
+                        🔴 NE PRIDEM
+                    </label>
+
+                </div>
+
+
+            </div>
+
+
+            <button
+                class="submit"
+                type="submit"
+            >
+                Potrdi odgovor ✨
+            </button>
+
+
+            <p class="notice">
+
+                Tvoj odgovor se v tej različici
+                shrani lokalno v brskalnik.
+
+                Za skupni seznam vseh gostov
+                je potrebno povezati obrazec
+                z Google Sheets ali drugo bazo.
+
+            </p>
+
+
+        </form>
+
+
+        <!-- SPOROČILO PO ODDAJI -->
+
+        <div
+            class="success"
+            id="success"
+        >
+
+            <div class="big">
+                🎉
+            </div>
+
+            <h3>
+                Hvala za odgovor!
+            </h3>
+
+            <p
+                id="successText"
+                style="
+                    color:#aaa;
+                    margin-top:8px
+                "
+            ></p>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+<!-- ========================================= -->
+<!-- NOGA -->
+<!-- ========================================= -->
+
+<footer>
+
+    Aljaž • 18 • 12. 9. 2026 ❤️
+
+</footer>
+
+
+<script>
+
+
+/* ========================================= */
+/* ODŠTEVALNIK */
+/* ========================================= */
+
+
+const target =
+    new Date(
+        "2026-09-12T20:00:00"
+    );
+
+
+function countdown() {
+
+    let difference =
+        target - new Date();
+
+
+    if (difference < 0) {
+
+        difference = 0;
+
+    }
+
+
+    const days =
+        Math.floor(
+            difference / 86400000
+        );
+
+
+    const hours =
+        Math.floor(
+            difference / 3600000
+        ) % 24;
+
+
+    const minutes =
+        Math.floor(
+            difference / 60000
+        ) % 60;
+
+
+    const seconds =
+        Math.floor(
+            difference / 1000
+        ) % 60;
+
+
+    document.getElementById("days")
+        .textContent = days;
+
+
+    document.getElementById("hours")
+        .textContent = hours;
+
+
+    document.getElementById("mins")
+        .textContent = minutes;
+
+
+    document.getElementById("secs")
+        .textContent = seconds;
+
+}
+
+
+countdown();
+
+setInterval(
+    countdown,
+    1000
+);
+
+
+
+/* ========================================= */
+/* SHRANJEVANJE ODGOVOROV */
+/* ========================================= */
+
+
+const form =
+    document.getElementById(
+        "rsvpForm"
+    );
+
+
+form.addEventListener(
+    "submit",
+    function(event) {
+
+        event.preventDefault();
+
+
+        const name =
+            document
+                .getElementById("name")
+                .value
+                .trim();
+
+
+        const attendance =
+            document
+                .querySelector(
+                    'input[name="attendance"]:checked'
+                )
+                .value;
+
+
+        /*
+         * Preberemo obstoječe odgovore.
+         */
+
+        const responses =
+            JSON.parse(
+                localStorage.getItem(
+                    "birthdayRSVP"
+                ) || "[]"
+            );
+
+
+        /*
+         * Dodamo nov odgovor.
+         */
+
+        responses.push({
+
+            name: name,
+
+            attendance: attendance,
+
+            time:
+                new Date()
+                .toISOString()
+
+        });
+
+
+        /*
+         * Shranimo nazaj.
+         */
+
+        localStorage.setItem(
+
+            "birthdayRSVP",
+
+            JSON.stringify(
+                responses
+            )
+
+        );
+
+
+        /*
+         * Skrijemo obrazec.
+         */
+
+        form.style.display =
+            "none";
+
+
+        /*
+         * Pokažemo uspešno
+         * oddajo.
+         */
+
+        document
+            .getElementById("success")
+            .style.display = "block";
+
+
+        const successText =
+            document
+                .getElementById(
+                    "successText"
+                );
+
+
+        if (
+            attendance ===
+            "PRIDEM"
+        ) {
+
+            successText.textContent =
+                `Super, ${name}! Vidimo se 12. 9. ob 20:00! 🥳`;
+
+        }
+
+        else {
+
+            successText.textContent =
+                `Hvala, ${name}! Škoda, da te ne bo. ❤️`;
+
+        }
+
+
+        /*
+         * Zaženemo konfete.
+         */
+
+        confetti();
+
+    }
+);
+
+
+
+/* ========================================= */
+/* KONFETI */
+/* ========================================= */
+
+
+function confetti() {
+
+
+    for (
+        let i = 0;
+        i < 90;
+        i++
+    ) {
+
+
+        const piece =
+            document.createElement(
+                "div"
+            );
+
+
+        piece.className =
+            "confetti";
+
+
+        piece.style.left =
+            Math.random() *
+            100 +
+            "vw";
+
+
+        piece.style.animationDuration =
+            (
+                2.5 +
+                Math.random() * 3
+            ) +
+            "s";
+
+
+        piece.style.transform =
+            `rotate(
+                ${Math.random() * 360}deg
+            )`;
+
+
+        piece.style.background =
+            `hsl(
+                ${Math.random() * 360},
+                90%,
+                65%
+            )`;
+
+
+        document.body.appendChild(
+            piece
+        );
+
+
+        setTimeout(
+            () => piece.remove(),
+            6000
+        );
+
+    }
+
+}
+
+
+</script>
+
+</body>
+</html>l
